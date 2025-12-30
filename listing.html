@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA Rent A Car | Filo</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="ea-spinner"></div>
+            <div class="loader-text">EA COLLECTION</div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" style="display:flex; align-items:center; gap:10px;">
+                <svg viewBox="0 0 100 100">
+                    <path d="M20,20 L80,20 M20,20 L20,80 M20,50 L60,50 M20,80 L80,80" stroke="currentColor"
+                        stroke-width="5" fill="none" />
+                    <path d="M50,30 L90,90 M90,90 L70,90 M35,90 L50,30" stroke="currentColor" stroke-width="5"
+                        fill="none" opacity="0.6" />
+                </svg>
+                <span class="logo-text">EA <span style="font-weight: 300; font-size: 1rem;">COLLECTION</span></span>
+            </a>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="index.html#brands">Araçlar</a>
+            <a href="index.html#about">Hakkımızda</a>
+            <a href="index.html#contact">İletişim</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-user" id="user-btn"></i>
+            <i class="fa-solid fa-bag-shopping" id="cart-icon"></i>
+            <span class="cart-count">0</span>
+            <i class="fa-solid fa-bars" id="menu-btn"></i>
+        </div>
+    </header>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Sepetim</h3>
+            <span class="close-cart" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-body">
+        </div>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Toplam:</span>
+                <span class="cart-total-price">0.00 ₺</span>
+            </div>
+            <button class="btn-gold-full" onclick="checkCartAndGo()">Ödemeye Geç</button>
+        </div>
+    </div>
+
+    <section class="listing-hero">
+        <h1 id="brand-title">Koleksiyon Yükleniyor...</h1>
+    </section>
+
+    <section class="section-container">
+        <div class="products-grid" id="products-container">
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="legal.html#privacy">Gizlilik Politikası</a>
+            <a href="legal.html#cookies">Çerezler</a>
+            <a href="legal.html#terms">Kullanım Şartları</a>
+            <a href="legal.html">KVKK</a>
+        </div>
+        <p class="copyright">&copy; 2025 EA Rent A Car. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <div class="login-overlay" id="login-overlay">
+        <div class="login-modal">
+            <span class="close-login" id="close-login">&times;</span>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Giriş Yap</button>
+                <button class="tab-btn" onclick="switchTab('register')">Üye Ol</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" placeholder="E-Posta Adresiniz" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Şifreniz" required>
+                </div>
+                <button type="submit" class="btn-gold-full">Giriş Yap</button>
+                <p class="form-footer">Şifrenizi mi unuttunuz?</p>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="reg-name" placeholder="Adınız Soyadınız" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" placeholder="E-Posta Adresiniz" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Şifre Belirleyin" required>
+                </div>
+                <button type="submit" class="btn-gold-full">EA Dünyasına Katıl</button>
+            </form>
+        </div>
+    </div>
+
+    <!--HAMBURGER MENÜ-->
+
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <span class="logo-text">EA <span style="font-weight: 300; font-size: 1rem;">MENU</span></span>
+            <span class="close-menu" id="close-menu">&times;</span>
+        </div>
+        <div class="mobile-links">
+            <a href="index.html" onclick="closeMobileMenu()">Ana Sayfa</a>
+            <a href="index.html#brands" onclick="closeMobileMenu()">Araçlar</a>
+            <a href="index.html#about" onclick="closeMobileMenu()">Hakkımızda</a>
+            <a href="index.html#contact" onclick="closeMobileMenu()">İletişim</a>
+        </div>
+        <div class="mobile-footer">
+            <p>EA RENT A CAR</p>
+        </div>
+    </div>
+
+    <!--YUKARI ÇIK BUTONU-->
+
+    <div id="scroll-top" onclick="scrollToTop()">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

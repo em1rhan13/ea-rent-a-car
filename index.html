@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA Rent A Car | Lüksün Tanımı</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="ea-spinner"></div>
+            <div class="loader-text">EA COLLECTION</div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <svg viewBox="0 0 100 100">
+                <path d="M20,20 L80,20 M20,20 L20,80 M20,50 L60,50 M20,80 L80,80" stroke="currentColor" stroke-width="5"
+                    fill="none" />
+                <path d="M50,30 L90,90 M90,90 L70,90 M35,90 L50,30" stroke="currentColor" stroke-width="5" fill="none"
+                    opacity="0.6" />
+            </svg>
+            <span class="logo-text">EA <span style="font-weight: 300; font-size: 1rem;">COLLECTION</span></span>
+        </div>
+        <nav class="nav-links">
+            <a href="#home">Ana Sayfa</a>
+            <a href="#brands">Araçlar</a>
+            <a href="#about">Hakkımızda</a>
+            <a href="#contact">İletişim</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-user" id="user-btn"></i>
+            <i class="fa-solid fa-bag-shopping" id="cart-icon"></i>
+            <span class="cart-count">0</span>
+            <i class="fa-solid fa-bars" id="menu-btn"></i>
+        </div>
+    </header>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Sepetim</h3>
+            <span class="close-cart" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-body">
+            <div class="empty-cart-msg">
+                <i class="fa-solid fa-basket-shopping"></i>
+                <p>Sepetiniz henüz boş.</p>
+                <button class="btn-gold-sm" onclick="closeCart()">Araçları İncele</button>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="total">
+                <span>Toplam:</span>
+                <span class="cart-total-price">0.00 ₺</span>
+            </div>
+            <button class="btn-gold-full" onclick="checkCartAndGo()">Ödemeye Geç</button>
+        </div>
+    </div>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Yolculuğun Sanatı</h1>
+            <p>Sadece sürüş değil, bir prestij deneyimi.</p>
+            <button class="btn-gold" onclick="document.getElementById('brands').scrollIntoView();">Filoyu
+                Keşfet</button>
+        </div>
+    </section>
+
+    <section id="brands" class="section-container">
+        <h2 class="section-title">Seçkin Markalar</h2>
+        <div class="brands-grid">
+
+            <a href="listing.html?brand=mercedes" class="brand-card">
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/1024px-Mercedes-Logo.svg.png"
+                        alt="Mercedes">
+                </div>
+                <div class="brand-name">Mercedes-Benz</div>
+            </a>
+
+            <a href="listing.html?brand=bmw" class="brand-card">
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/2048px-BMW.svg.png"
+                        alt="BMW">
+                </div>
+                <div class="brand-name">BMW</div>
+            </a>
+
+            <a href="listing.html?brand=audi" class="brand-card">
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Audi-Logo_2016.svg/2560px-Audi-Logo_2016.svg.png"
+                        alt="Audi">
+                </div>
+                <div class="brand-name">Audi</div>
+            </a>
+
+            <a href="listing.html?brand=porsche" class="brand-card">
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/8/8f/Car_Quiz_Logo_PNGs.png" alt="Porsche">
+                </div>
+                <div class="brand-name">Porsche</div>
+            </a>
+
+            <a href="listing.html?brand=rangerover" class="brand-card">
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4a/LandRover.svg/1024px-LandRover.svg.png?20231115055032"
+                        alt="Range Rover">
+                </div>
+                <div class="brand-name">Range Rover</div>
+            </a>
+
+            <a href="listing.html?brand=tesla" class="brand-card">
+                <div class="brand-logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Tesla_Motors.svg/1200px-Tesla_Motors.svg.png"
+                        alt="Tesla">
+                </div>
+                <div class="brand-name">Tesla</div>
+            </a>
+
+        </div>
+    </section>
+
+    <section id="about" class="section-container about-section">
+        <div class="about-image"></div>
+        <div class="about-content">
+            <h2 class="section-title" style="text-align: left;">EA Deneyimi</h2>
+            <p>EA Rent A Car olarak, araç kiralamayı basit bir işlemden çıkarıp, yaşam tarzınızın bir uzantısı haline
+                getiriyoruz.</p>
+            <p>Standartların ötesinde bir hizmet anlayışıyla, zamanınızın değerini biliyor ve size yollarda kusursuz bir
+                eşlik vadediyoruz.</p>
+            <button class="btn-gold" onclick="transitionTo('about.html')">Devamını Oku</button>
+        </div>
+    </section>
+
+    <section class="section-container" style="background: #080808;">
+        <h2 class="section-title">Müşteri Deneyimleri</h2>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Maybach kiralamamda süreç inanılmaz profesyoneldi. Araç tam zamanında ve kusursuz temizlikte teslim
+                    edildi."</p>
+                <h4>Caner Erkin</h4>
+                <small>CEO, TechCorp</small>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Yurtdışı misafirlerim için VIP transfer hizmeti aldım. Şoförlerin nezaketi ve araç konforu üst
+                    düzeydeydi."</p>
+                <h4>Selin Demir</h4>
+                <small>Mimar</small>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p>"Hafta sonu kaçamağı için Porsche kiraladım. EA Collection, lüksün ne demek olduğunu gerçekten
+                    biliyor."</p>
+                <h4>Murat Yılmaz</h4>
+                <small>Yatırımcı</small>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-container">
+        <h2 class="section-title">Sıkça Sorulanlar</h2>
+        <div class="faq-accordion">
+            <div class="faq-item">
+                <button class="faq-question">Kiralama şartları nelerdir? <span class="faq-toggle">+</span></button>
+                <div class="faq-answer">
+                    <p>En az 25 yaşında olmanız ve minimum 3 yıllık ehliyet sahibi olmanız gerekmektedir.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Araçlar sigortalı mı? <span class="faq-toggle">+</span></button>
+                <div class="faq-answer">
+                    <p>Tüm araçlarımız tam kapsamlı 'Premium Kasko' ile güvence altına alınmıştır.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Adrese teslimat yapıyor musunuz? <span class="faq-toggle">+</span></button>
+                <div class="faq-answer">
+                    <p>Evet, VIP hizmetimiz kapsamında aracınızı dilediğiniz konuma valelerimiz ile teslim ediyoruz.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-container">
+        <h2 class="section-title">İletişim</h2>
+        <div class="contact-grid">
+            <div class="contact-form">
+                <form onsubmit="return false;">
+                    <input type="text" id="contact-name" placeholder="Adınız Soyadınız" required>
+                    <input type="email" id="contact-email" placeholder="E-Posta Adresiniz" required>
+                    <textarea id="contact-msg" rows="4" placeholder="Mesajınız" required></textarea>
+                    <button type="button" class="btn-gold" id="contact-btn" style="width: 100%;"
+                        onclick="sendContactForm()">Gönder</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <div class="map-container"></div>
+                <div class="contact-info-box">
+                    <h4>Merkez Ofis</h4>
+                    <p>Levent Mah. Büyükdere Cad. No:199, İstanbul</p>
+                    <p>+90 (212) 555 00 00</p>
+                    <p>info@earentacar.com</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="legal.html#privacy">Gizlilik Politikası</a>
+            <a href="legal.html#cookies">Çerezler</a>
+            <a href="legal.html#terms">Kullanım Şartları</a>
+            <a href="legal.html">KVKK</a>
+        </div>
+        <p class="copyright">&copy; 2025 EA Rent A Car. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <!--ÜYE OL-->
+
+    <div class="login-overlay" id="login-overlay">
+        <div class="login-modal">
+            <span class="close-login" id="close-login">&times;</span>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Giriş Yap</button>
+                <button class="tab-btn" onclick="switchTab('register')">Üye Ol</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" placeholder="E-Posta Adresiniz" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Şifreniz" required>
+                </div>
+                <button type="submit" class="btn-gold-full">Giriş Yap</button>
+                <p class="form-footer">Şifrenizi mi unuttunuz?</p>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="reg-name" placeholder="Adınız Soyadınız" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" placeholder="E-Posta Adresiniz" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Şifre Belirleyin" required>
+                </div>
+                <button type="submit" class="btn-gold-full">EA Dünyasına Katıl</button>
+            </form>
+        </div>
+    </div>
+
+    <!--HAMBURGER MENÜ-->
+
+    <div class="mobile-menu" id="mobile-menu">
+        <div class="mobile-menu-header">
+            <span class="logo-text">EA <span style="font-weight: 300; font-size: 1rem;">MENU</span></span>
+            <span class="close-menu" id="close-menu">&times;</span>
+        </div>
+        <div class="mobile-links">
+            <a href="index.html" onclick="closeMobileMenu()">Ana Sayfa</a>
+            <a href="index.html#brands" onclick="closeMobileMenu()">Araçlar</a>
+            <a href="index.html#about" onclick="closeMobileMenu()">Hakkımızda</a>
+            <a href="index.html#contact" onclick="closeMobileMenu()">İletişim</a>
+        </div>
+        <div class="mobile-footer">
+            <p>EA RENT A CAR</p>
+        </div>
+    </div>
+
+    <!--GÖNDER BUTONU İŞLEVİ-->
+
+    <div class="success-overlay" id="contact-success-popup">
+        <div class="success-card">
+            <div class="check-icon">
+                <i class="fa-solid fa-paper-plane"></i>
+            </div>
+            <h2>Mesajınız İletildi</h2>
+            <p>Bizimle iletişime geçtiğiniz için teşekkür ederiz.</p>
+            <p style="font-size: 0.9rem; color: #888; margin-top: 10px;">Müşteri temsilcilerimiz en kısa sürede size
+                dönüş yapacaktır.</p>
+            <button class="btn-gold" onclick="closeContactPopup()">Tamam</button>
+        </div>
+    </div>
+
+    <!--YUKARI ÇIK BUTONU-->
+
+    <div id="scroll-top" onclick="scrollToTop()">
+        <i class="fa-solid fa-arrow-up"></i>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

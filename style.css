@@ -1,0 +1,1537 @@
+:root {
+    --bg-dark: #0a0a0a;
+    --bg-card: #141414;
+    --bg-sidebar: rgba(10, 10, 10, 0.95);
+    --gold: #D4AF37;
+    --text-light: #f0f0f0;
+    --text-gray: #a0a0a0;
+    --transition: all 0.4s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- NAVBAR --- */
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 1.5rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 10, 10, 0.8);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo svg {
+    width: 40px;
+    height: 40px;
+    fill: var(--gold);
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-links a {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+}
+
+.nav-links a:hover {
+    color: var(--gold);
+}
+
+.nav-icons {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-icons i {
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--text-light);
+    transition: var(--transition);
+}
+
+.nav-icons i:hover {
+    color: var(--gold);
+}
+
+.cart-count {
+    font-size: 0.8rem;
+    color: var(--gold);
+    margin-left: -10px;
+}
+
+/* --- CART SIDEBAR --- */
+.cart-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.cart-sidebar {
+    position: fixed;
+    top: 0;
+    right: -400px;
+    width: 400px;
+    height: 100%;
+    background: var(--bg-sidebar);
+    backdrop-filter: blur(15px);
+    z-index: 2001;
+    border-left: 1px solid #333;
+    display: flex;
+    flex-direction: column;
+    transition: right 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.cart-active .cart-sidebar {
+    right: 0;
+}
+
+.cart-active .cart-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+.cart-header {
+    padding: 20px 30px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-header h3 {
+    font-size: 1.5rem;
+    color: var(--gold);
+}
+
+.close-cart {
+    font-size: 2rem;
+    cursor: pointer;
+    color: var(--text-gray);
+}
+
+.close-cart:hover {
+    color: var(--text-light);
+}
+
+.cart-body {
+    flex: 1;
+    padding: 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.empty-cart-msg {
+    text-align: center;
+    color: var(--text-gray);
+}
+
+.empty-cart-msg i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    opacity: 0.5;
+}
+
+.cart-footer {
+    padding: 30px;
+    border-top: 1px solid #333;
+    background: #0f0f0f;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-family: 'Playfair Display', serif;
+}
+
+/* --- HERO SECTION (REVİZE) --- */
+.hero {
+    height: 100vh;
+    /* Lüks araç görseli ve üzerine karartma perdesi */
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=2070&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Parallax etkisi için */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    position: relative;
+}
+
+.hero-content {
+    animation: fadeIn 1.5s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero h1 {
+    font-size: 4rem;
+    color: var(--text-light);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-style: italic;
+    margin-bottom: 2rem;
+}
+
+/* Buttons */
+.btn-gold {
+    padding: 15px 40px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-gold:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+}
+
+.btn-gold-sm {
+    padding: 10px 20px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 1rem;
+}
+
+.btn-gold-sm:hover {
+    background: var(--gold);
+    color: var(--bg-dark);
+}
+
+.btn-gold-full {
+    width: 100%;
+    padding: 15px;
+    background: var(--gold);
+    border: none;
+    color: var(--bg-dark);
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+/* --- BRANDS SECTION (REVİZE IMG) --- */
+.section-container {
+    padding: 5rem 10%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--gold);
+}
+
+.brands-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.brand-card {
+    background: var(--bg-card);
+    padding: 3rem 1rem;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: var(--transition);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Logo IMG Stilleri */
+.brand-logo {
+    height: 80px;
+    /* Sabit yükseklik alanı */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.brand-logo img {
+    max-width: 100px;
+    max-height: 100%;
+    object-fit: contain;
+    /* Logoları başta gri yapıyoruz (Sessiz lüks) */
+    filter: grayscale(100%) opacity(0.7);
+    transition: var(--transition);
+}
+
+.brand-card:hover .brand-logo img {
+    /* Hover olunca gerçek rengine dönüyor */
+    filter: grayscale(0%) opacity(1);
+    transform: scale(1.1);
+}
+
+.brand-name {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-gray);
+}
+
+.brand-card:hover .brand-name {
+    color: var(--gold);
+}
+
+/* --- ABOUT US --- */
+.about-section {
+    background: #0f0f0f;
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+}
+
+.about-content {
+    flex: 1;
+}
+
+.about-content p {
+    color: var(--text-gray);
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+.about-image {
+    flex: 1;
+    height: 400px;
+    background: url('https://images.unsplash.com/photo-1563720223185-11003d516935?q=80&w=2070&auto=format&fit=crop') center/cover;
+    border-left: 2px solid var(--gold);
+}
+
+/* --- FAQ --- */
+.faq-item {
+    border-bottom: 1px solid #333;
+    margin-bottom: 1rem;
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 1.5rem 0;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-family: 'Playfair Display', serif;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    color: var(--text-gray);
+    font-weight: 300;
+}
+
+.faq-answer p {
+    padding-bottom: 1.5rem;
+}
+
+.faq-toggle {
+    color: var(--gold);
+}
+
+/* --- CONTACT --- */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333;
+    padding: 1rem 0;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: var(--transition);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-bottom-color: var(--gold);
+}
+
+.contact-info-box h4 {
+    color: var(--gold);
+    margin-bottom: 1rem;
+    margin-top: 2rem;
+}
+
+.map-container {
+    width: 100%;
+    height: 300px;
+    background-color: #222;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    border: 1px solid #333;
+}
+
+/* --- FOOTER --- */
+footer {
+    background: #050505;
+    padding: 3rem 10%;
+    border-top: 1px solid #222;
+    text-align: center;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.footer-links a {
+    color: var(--text-gray);
+    font-size: 0.9rem;
+}
+
+.copyright {
+    color: #444;
+    font-size: 0.8rem;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .brands-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-section {
+        flex-direction: column;
+    }
+
+    .about-image {
+        width: 100%;
+        height: 300px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .brands-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .cart-sidebar {
+        width: 100%;
+        right: -100%;
+    }
+}
+
+/* --- LISTING SAYFASI STİLLERİ --- */
+
+/* Listing Hero (Daha kısa başlık alanı) */
+.listing-hero {
+    height: 40vh;
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(10, 10, 10, 1)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?q=80&w=2000&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+    /* Yazı altta */
+    justify-content: center;
+    padding-bottom: 3rem;
+    margin-top: 80px;
+    /* Navbar payı */
+}
+
+.listing-hero h1 {
+    font-size: 3rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 10px;
+}
+
+/* Products Grid */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+/* Product Card */
+.product-card {
+    background: var(--bg-card);
+    border: 1px solid #222;
+    transition: var(--transition);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--gold);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.product-img-box {
+    height: 250px;
+    overflow: hidden;
+    position: relative;
+}
+
+.product-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.product-card:hover .product-img-box img {
+    transform: scale(1.1);
+}
+
+.product-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.product-info h3 {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.specs {
+    font-size: 0.85rem;
+    color: var(--text-gray);
+    display: flex;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price-box {
+    display: flex;
+    flex-direction: column;
+    margin-top: auto;
+    /* Fiyatı dibe iter */
+    padding-top: 1rem;
+    border-top: 1px solid #222;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #555;
+    /* Çok silik gri */
+    font-size: 0.9rem;
+    margin-bottom: 0.2rem;
+}
+
+/* --- KART HİZALAMA DÜZELTMELERİ (EN ALTA EKLE) --- */
+
+/* 1. Kartın kendisi esnek bir kutu olsun ve tüm yüksekliği kaplasın */
+.product-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    /* Grid hücresinin tamamını doldurur */
+    justify-content: space-between;
+}
+
+/* 2. İçerik alanı (Resim hariç) kalan tüm boşluğu kaplasın */
+.product-info {
+    flex: 1;
+    /* Alanı doldur */
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+}
+
+/* 3. Başlıklar için minimum yükseklik (2 satır olsa bile bozulmaz) */
+.product-info h3 {
+    min-height: 3rem;
+    /* Başlık alanını sabitler */
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Çok uzunsa 2. satırda keser */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 4. Özellikler alanı için sabit yükseklik */
+.specs {
+    min-height: 25px;
+    margin-bottom: 1rem;
+}
+
+/* 5. Fiyat kutusu ve butonu EN ALTA itiyoruz */
+.price-box {
+    margin-top: auto;
+    /* Sihirli kod: Üstteki boşluğu otomatik doldurur, kutuyu dibe iter */
+    padding-top: 1rem;
+    border-top: 1px solid #222;
+    min-height: 85px;
+    /* İndirim olsa da olmasa da sabit yer kaplar */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    /* İçeriği aşağı yasla */
+}
+
+/* 6. Eski fiyat için yer tutucu (Boş olsa bile zıplamasın) */
+.old-price {
+    min-height: 20px;
+    /* Eski fiyat yoksa bile orası boşluk olarak kalır */
+    display: block;
+    /* Block eleman yapalım ki height işlesin */
+}
+
+.current-price {
+    color: var(--gold);
+    font-size: 1.5rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.current-price small {
+    font-size: 0.9rem;
+    color: var(--text-gray);
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Sepet İçi Öğe Stili (Sidebar İçin) */
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    background: #1a1a1a;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    border: 1px solid #333;
+}
+
+.cart-item img {
+    width: 60px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info h4 {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+    color: var(--text-light);
+}
+
+.cart-item-info p {
+    font-size: 0.8rem;
+    color: var(--gold);
+}
+
+.cart-item-remove {
+    color: #ff4444;
+    cursor: pointer;
+    padding: 5px;
+    transition: var(--transition);
+}
+
+.cart-item-remove:hover {
+    color: #ff0000;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .listing-hero h1 {
+        font-size: 2rem;
+    }
+}
+
+/* --- CHECKOUT PAGE --- */
+.checkout-container {
+    display: flex;
+    min-height: 100vh;
+    padding-top: 100px;
+    /* Navbar payı */
+    background: #080808;
+}
+
+.payment-section {
+    flex: 2;
+    padding: 3rem 10%;
+    border-right: 1px solid #222;
+}
+
+.summary-section {
+    flex: 1;
+    background: #0f0f0f;
+    padding: 3rem 5%;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Form Tasarımı */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    color: var(--text-gray);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 15px;
+    background: #141414;
+    border: 1px solid #333;
+    color: var(--text-light);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    border-radius: 4px;
+    transition: var(--transition);
+}
+
+.form-group input:focus {
+    border-color: var(--gold);
+    outline: none;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.payment-icons {
+    font-size: 2rem;
+    color: #555;
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 15px;
+}
+
+/* Sipariş Özeti */
+.summary-section h3 {
+    color: var(--gold);
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+}
+
+.summary-items {
+    flex: 1;
+    overflow-y: auto;
+    margin-bottom: 2rem;
+    max-height: 400px;
+}
+
+.summary-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid #222;
+    padding-bottom: 1rem;
+}
+
+.summary-item img {
+    width: 70px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.summary-item h4 {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.summary-item p {
+    color: var(--gold);
+    font-size: 0.9rem;
+}
+
+.summary-total .row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    color: var(--text-gray);
+}
+
+.total-final {
+    border-top: 1px solid #333;
+    padding-top: 1rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--text-light) !important;
+}
+
+.security-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    color: #444;
+    font-size: 0.8rem;
+}
+
+/* Spinner (Yükleniyor) */
+.spinner {
+    display: none;
+    width: 20px;
+    height: 20px;
+    margin: 0 auto;
+    border: 3px solid rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    border-top-color: #000;
+    animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Success Popup */
+.success-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    z-index: 3000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.success-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.success-card {
+    background: #141414;
+    padding: 3rem;
+    text-align: center;
+    border: 1px solid var(--gold);
+    max-width: 500px;
+    width: 90%;
+    transform: scale(0.8);
+    transition: var(--transition);
+}
+
+.success-overlay.active .success-card {
+    transform: scale(1);
+}
+
+.check-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 2rem;
+    font-size: 2.5rem;
+    color: #000;
+}
+
+.success-card h2 {
+    margin-bottom: 1rem;
+    color: var(--text-light);
+}
+
+.success-card p {
+    color: var(--text-gray);
+    margin-bottom: 2rem;
+}
+
+/* Responsive Checkout */
+@media (max-width: 900px) {
+    .checkout-container {
+        flex-direction: column-reverse;
+    }
+
+    .payment-section {
+        border-right: none;
+    }
+
+    .summary-section {
+        border-bottom: 1px solid #222;
+    }
+}
+
+/* --- LOGIN MODAL TASARIMI --- */
+.login-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(8px);
+    z-index: 4000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.login-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.login-modal {
+    background: #111;
+    border: 1px solid var(--gold);
+    padding: 2.5rem;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 0 30px rgba(212, 175, 55, 0.1);
+    transform: translateY(20px);
+    transition: var(--transition);
+}
+
+.login-overlay.active .login-modal {
+    transform: translateY(0);
+}
+
+.close-login {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 2rem;
+    color: #666;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.close-login:hover {
+    color: var(--gold);
+}
+
+/* Sekmeler (Tabs) */
+.login-tabs {
+    display: flex;
+    border-bottom: 1px solid #333;
+    margin-bottom: 2rem;
+}
+
+.tab-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    padding: 10px;
+    color: #666;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+}
+
+.tab-btn.active {
+    color: var(--gold);
+}
+
+.tab-btn.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--gold);
+}
+
+/* Formlar */
+.auth-form {
+    display: none;
+    animation: fadeIn 0.5s;
+}
+
+.auth-form.active {
+    display: block;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.input-group i {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 1rem;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px 12px 12px 45px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    outline: none;
+    transition: var(--transition);
+}
+
+.input-group input:focus {
+    border-color: var(--gold);
+}
+
+.form-footer {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    color: #666;
+    cursor: pointer;
+}
+
+.form-footer:hover {
+    color: var(--text-light);
+}
+
+/* Navbar User Info (Giriş yapınca görünür) */
+.user-logged-in {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+/* --- MOBİL MENÜ TASARIMI --- */
+
+/* 1. Hamburger İkonu (Varsayılan olarak gizli) */
+#menu-btn {
+    display: none;
+    /* Masaüstünde görünmez */
+    cursor: pointer;
+    margin-left: 10px;
+    font-size: 1.4rem;
+    transition: var(--transition);
+}
+
+#menu-btn:hover {
+    color: var(--gold);
+}
+
+/* 2. Mobil Menü Kutusu */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--bg-dark);
+    /* Tam siyah zemin */
+    z-index: 5000;
+    /* Her şeyin üstünde */
+    display: flex;
+    flex-direction: column;
+    padding: 2rem;
+    transform: translateX(100%);
+    /* Başlangıçta sağda gizli */
+    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    /* Yumuşak kayma efekti */
+}
+
+.mobile-menu.active {
+    transform: translateX(0);
+    /* Ekrana gelir */
+}
+
+/* Menü İçi Düzen */
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4rem;
+    border-bottom: 1px solid #333;
+    padding-bottom: 1rem;
+}
+
+.close-menu {
+    font-size: 2.5rem;
+    cursor: pointer;
+    color: var(--text-gray);
+    transition: var(--transition);
+}
+
+.close-menu:hover {
+    color: var(--gold);
+}
+
+.mobile-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+}
+
+.mobile-links a {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    /* Büyük font */
+    color: var(--text-light);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.mobile-links a:hover {
+    color: var(--gold);
+    transform: scale(1.05);
+    /* Hafif büyüme efekti */
+}
+
+.mobile-footer {
+    margin-top: auto;
+    /* En alta iter */
+    text-align: center;
+    color: var(--gold);
+    font-size: 0.9rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    opacity: 0.5;
+}
+
+/* --- MEDYA SORGULARI --- */
+@media (max-width: 900px) {
+
+    /* Navbar linklerini gizle */
+    .nav-links {
+        display: none;
+    }
+
+    /* Hamburger ikonunu göster */
+    #menu-btn {
+        display: block;
+    }
+}
+
+/* --- PAGE LOADER & TRANSITIONS --- */
+#page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #050505;
+    /* Derin siyah */
+    z-index: 9999;
+    /* Her şeyin üstünde */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Loader gizlendiğinde çalışacak sınıf */
+#page-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    /* Tıklamayı engelleme */
+}
+
+.loader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Lüks Altın Spinner */
+.ea-spinner {
+    width: 50px;
+    height: 50px;
+    border: 2px solid rgba(212, 175, 55, 0.1);
+    /* Silik altın */
+    border-top: 2px solid var(--gold);
+    /* Parlak altın */
+    border-radius: 50%;
+    animation: spin 1s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+}
+
+.loader-text {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    animation: pulse 2s infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+/* --- UYARI POPUP (Custom Alert) --- */
+.warning-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 6000;
+    /* Sepetin (2000) ve menünün (5000) üstünde */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.warning-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.warning-box {
+    background: #111;
+    border: 1px solid var(--gold);
+    padding: 2rem;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    transform: scale(0.8);
+    transition: var(--transition);
+    box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.warning-overlay.active .warning-box {
+    transform: scale(1);
+}
+
+.warning-icon {
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.warning-box h3 {
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+}
+
+.warning-box p {
+    color: var(--text-gray);
+    margin-bottom: 1.5rem;
+}
+
+/* --- SCROLL TO TOP BUTONU --- */
+#scroll-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--bg-card);
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 4000;
+}
+
+#scroll-top:hover {
+    background: var(--gold);
+    color: black;
+}
+
+#scroll-top.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* --- TESTIMONIALS --- */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.testimonial-card {
+    background: #111;
+    padding: 2rem;
+    border: 1px solid #222;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.testimonial-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+}
+
+.stars {
+    color: var(--gold);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: #aaa;
+    margin-bottom: 1.5rem;
+}
+
+.testimonial-card h4 {
+    color: var(--text-light);
+    margin-bottom: 0.2rem;
+}
+
+.testimonial-card small {
+    color: var(--gold);
+    font-size: 0.8rem;
+}
+
+@media (max-width: 900px) {
+    .testimonials-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --- LÜKS MİKTAR KONTROLLERİ (GÜNCELLENDİ) --- */
+.cart-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    /* Butonlar arası boşluk */
+    margin-top: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    /* Çok hafif zemin */
+    padding: 5px 10px;
+    border-radius: 20px;
+    /* Hap şeklinde yapı */
+    border: 1px solid #222;
+    width: fit-content;
+}
+
+.qty-btn {
+    background: transparent;
+    border: none;
+    color: #666;
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    font-size: 0.8rem;
+}
+
+.qty-btn:hover {
+    color: var(--gold);
+    transform: scale(1.2);
+    /* Hafif büyüme */
+}
+
+.qty-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--text-light);
+    min-width: 40px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.qty-text small {
+    font-size: 0.7rem;
+    color: var(--gold);
+    margin-left: 3px;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+}

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EA Rent A Car | Güvenli Ödeme</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="ea-spinner"></div>
+            <div class="loader-text">EA COLLECTION</div>
+        </div>
+    </div>
+
+    <header style="justify-content: center; position: relative;">
+        <div class="logo">
+            <a href="index.html" style="display:flex; align-items:center; gap:10px;">
+                <svg viewBox="0 0 100 100" style="width: 40px; fill: var(--gold);">
+                    <path d="M20,20 L80,20 M20,20 L20,80 M20,50 L60,50 M20,80 L80,80" stroke="currentColor"
+                        stroke-width="5" fill="none" />
+                    <path d="M50,30 L90,90 M90,90 L70,90 M35,90 L50,30" stroke="currentColor" stroke-width="5"
+                        fill="none" opacity="0.6" />
+                </svg>
+                <span class="logo-text">EA <span style="font-weight: 300; font-size: 1rem;">PAYMENT</span></span>
+            </a>
+        </div>
+        <a href="index.html" style="position: absolute; left: 5%; color: var(--text-gray); font-size: 0.9rem;"><i
+                class="fa-solid fa-arrow-left"></i> Alışverişe Dön</a>
+    </header>
+
+    <div class="checkout-container">
+
+        <div class="payment-section">
+            <h2 class="section-title" style="text-align: left; margin-bottom: 2rem;">Ödeme Bilgileri</h2>
+
+            <form id="payment-form">
+                <div class="form-group">
+                    <label>Kart Üzerindeki İsim</label>
+                    <input type="text" placeholder="Ad Soyad" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Kart Numarası</label>
+                    <div class="input-icon">
+                        <i class="fa-regular fa-credit-card"></i>
+                        <input type="text" id="card-number" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Son Kullanma Tarihi</label>
+                        <input type="text" id="card-expiry" placeholder="AA/YY" maxlength="5" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CVC / CVV</label>
+                        <input type="text" id="card-cvc" placeholder="123" maxlength="3" required>
+                    </div>
+                </div>
+
+                <div class="payment-icons">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                    <i class="fa-brands fa-cc-amex"></i>
+                </div>
+
+                <button type="submit" class="btn-gold-full" id="pay-btn">
+                    <span id="btn-text">Güvenli Ödeme Yap</span>
+                    <div class="spinner" id="btn-spinner"></div>
+                </button>
+            </form>
+        </div>
+
+        <div class="summary-section">
+            <h3>Sipariş Özeti</h3>
+            <div class="summary-items" id="checkout-items">
+            </div>
+
+            <div class="summary-total">
+                <div class="row">
+                    <span>Ara Toplam</span>
+                    <span id="sub-total">0.00 ₺</span>
+                </div>
+                <div class="row">
+                    <span>Vergiler (%20)</span>
+                    <span id="tax-total">0.00 ₺</span>
+                </div>
+                <div class="row total-final">
+                    <span>GENEL TOPLAM</span>
+                    <span id="final-total" style="color: var(--gold);">0.00 ₺</span>
+                </div>
+            </div>
+
+            <div class="security-note">
+                <i class="fa-solid fa-lock"></i>
+                <p>Ödemeniz 256-bit SSL sertifikası ile korunmaktadır.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-overlay" id="success-popup">
+        <div class="success-card">
+            <div class="check-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h2>Ödeme Başarılı!</h2>
+            <p>EA Rent A Car ayrıcalığını tercih ettiğiniz için teşekkür ederiz.</p>
+            <p style="font-size: 0.9rem; color: #888; margin-top: 10px;">Rezervasyon detaylarınız e-posta adresinize
+                gönderildi.</p>
+            <button class="btn-gold" onclick="transitionTo('index.html')">Ana Sayfaya Dön</button>
+        </div>
+    </div>
+
+    <div class="login-overlay" id="login-overlay">
+        <div class="login-modal">
+            <span class="close-login" id="close-login">&times;</span>
+
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchTab('login')">Giriş Yap</button>
+                <button class="tab-btn" onclick="switchTab('register')">Üye Ol</button>
+            </div>
+
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" placeholder="E-Posta Adresiniz" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Şifreniz" required>
+                </div>
+                <button type="submit" class="btn-gold-full">Giriş Yap</button>
+                <p class="form-footer">Şifrenizi mi unuttunuz?</p>
+            </form>
+
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="reg-name" placeholder="Adınız Soyadınız" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" placeholder="E-Posta Adresiniz" required>
+                </div>
+                <div class="input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Şifre Belirleyin" required>
+                </div>
+                <button type="submit" class="btn-gold-full">EA Dünyasına Katıl</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Sadece bu sayfaya özel basit JS (script.js içine de alabilirsin ama burası daha temiz)
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCheckoutItems();
+
+            // Kart Numarası Formatlama (Görsel)
+            document.getElementById('card-number').addEventListener('input', function (e) {
+                e.target.value = e.target.value.replace(/\W/gi, '').replace(/(.{4})/g, '$1 ').trim();
+            });
+
+            // Tarih Formatlama
+            document.getElementById('card-expiry').addEventListener('input', function (e) {
+                e.target.value = e.target.value.replace(/^(\d\d)(\d)$/g, '$1/$2').replace(/^(\d\d\/\d\d)(\d+)$/g, '$1/$2').replace(/[^\d\/]/g, '');
+            });
+
+            // Ödeme Simülasyonu
+            document.getElementById('payment-form').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const btn = document.getElementById('pay-btn');
+                const text = document.getElementById('btn-text');
+                const spinner = document.getElementById('btn-spinner');
+
+                // Yükleniyor efekti
+                text.style.display = 'none';
+                spinner.style.display = 'block';
+                btn.disabled = true;
+                btn.style.opacity = '0.7';
+
+                // 2.5 Saniye sonra başarı mesajı
+                setTimeout(() => {
+                    document.getElementById('success-popup').classList.add('active');
+                    localStorage.removeItem('eaCart'); // Sepeti boşalt
+                }, 2500);
+            });
+        });
+
+        function loadCheckoutItems() {
+            const cart = JSON.parse(localStorage.getItem('eaCart')) || [];
+            const container = document.getElementById('checkout-items');
+            
+            if (cart.length === 0) {
+                container.innerHTML = "<p style='color:#666;'>Sepetiniz boş.</p>";
+                return;
+            }
+
+            let total = 0;
+            container.innerHTML = cart.map(item => {
+                // HATA DÜZELTİLDİ: Gün sayısını hesaba katıyoruz
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                return `
+                <div class="summary-item">
+                    <img src="${item.img}" alt="">
+                    <div class="info">
+                        <h4>${item.name}</h4>
+                        <p style="font-size: 0.8rem; color: #666; margin-bottom: 2px;">
+                            ${item.quantity} Gün x ${item.price.toLocaleString()} ₺
+                        </p>
+                        <p style="color: var(--gold); font-weight: 500; font-family: 'Playfair Display', serif;">
+                            ${itemTotal.toLocaleString()} ₺
+                        </p>
+                    </div>
+                </div>`;
+            }).join('');
+
+            const tax = total * 0.20;
+            const final = total + tax;
+
+            document.getElementById('sub-total').innerText = total.toLocaleString() + " ₺";
+            document.getElementById('tax-total').innerText = tax.toLocaleString() + " ₺";
+            document.getElementById('final-total').innerText = final.toLocaleString() + " ₺";
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda | EA Rent A Car</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Bu sayfaya özel stiller */
+        .about-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1550522488-81d770c2d385?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .about-hero h1 {
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .about-text-container {
+            padding: 5rem 15%;
+            text-align: center;
+        }
+
+        .about-text-container p {
+            margin-bottom: 2rem;
+            color: #ccc;
+            font-size: 1.1rem;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+
+        .stat-item p {
+            color: #888;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .stat-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="page-loader">
+        <div class="loader-content">
+            <div class="ea-spinner"></div>
+            <div class="loader-text">EA COLLECTION</div>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" style="display:flex; align-items:center; gap:10px;">
+                <svg viewBox="0 0 100 100" style="width: 40px; fill: var(--gold);">
+                    <path d="M20,20 L80,20 M20,20 L20,80 M20,50 L60,50 M20,80 L80,80" stroke="currentColor"
+                        stroke-width="5" fill="none" />
+                    <path d="M50,30 L90,90 M90,90 L70,90 M35,90 L50,30" stroke="currentColor" stroke-width="5"
+                        fill="none" opacity="0.6" />
+                </svg>
+                <span class="logo-text">EA <span style="font-weight: 300; font-size: 1rem;">COLLECTION</span></span>
+            </a>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html">Ana Sayfa</a>
+            <a href="index.html#brands">Araçlar</a>
+            <a href="about.html" style="color:var(--gold);">Hakkımızda</a>
+            <a href="index.html#contact">İletişim</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-solid fa-user" id="user-btn"></i>
+            <i class="fa-solid fa-bag-shopping" id="cart-icon"></i>
+            <span class="cart-count">0</span>
+            <i class="fa-solid fa-bars" id="menu-btn"></i>
+        </div>
+    </header>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3>Sepetim</h3><span class="close-cart" id="close-cart">&times;</span>
+        </div>
+        <div class="cart-body"></div>
+        <div class="cart-footer">
+            <div class="total"><span>Toplam:</span><span class="cart-total-price">0.00 ₺</span></div>
+            <button class="btn-gold-full" onclick="window.location.href='checkout.html'">Ödemeye Geç</button>
+        </div>
+    </div>
+
+    <section class="about-hero">
+        <div>
+            <h1>Mükemmelliğin Peşinde</h1>
+            <p style="color:white; letter-spacing: 2px;">VİZYONUMUZ & MİRASIMIZ</p>
+        </div>
+    </section>
+
+    <section class="about-text-container">
+        <h2 style="color:var(--gold); margin-bottom:2rem; font-family:'Playfair Display', serif;">EA Hikayesi</h2>
+        <p>EA Rent A Car, 2010 yılında sadece bir araç kiralama firması olarak değil, bir "yaşam tarzı sağlayıcısı"
+            olarak kuruldu. Standartların ötesine geçme arzumuz, bizi bugün Türkiye'nin en prestijli lüks araç filosuna
+            sahip markası haline getirdi.</p>
+        <p>Bizim için lüks, sadece pahalı bir araca binmek değil; o aracın size hissettirdiği güven, konfor ve statüdür.
+            Her müşterimiz bizim için özeldir ve her yolculuk, unutulmaz bir deneyim olmalıdır.</p>
+
+        <div class="stat-grid">
+            <div class="stat-item">
+                <h3>10+</h3>
+                <p>Yıllık Tecrübe</p>
+            </div>
+            <div class="stat-item">
+                <h3>500+</h3>
+                <p>Lüks Araç</p>
+            </div>
+            <div class="stat-item">
+                <h3>15k+</h3>
+                <p>Mutlu Müşteri</p>
+            </div>
+            <div class="stat-item">
+                <h3>7/24</h3>
+                <p>VIP Destek</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-links">
+            <a href="legal.html#privacy">Gizlilik Politikası</a>
+            <a href="legal.html#cookies">Çerezler</a>
+            <a href="legal.html#terms">Kullanım Şartları</a>
+            <a href="legal.html">KVKK</a>
+        </div>
+        <p class="copyright">&copy; 2025 EA Rent A Car. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
